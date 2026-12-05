@@ -1,0 +1,566 @@
+
+import React, { useState, useEffect, useContext } from 'react';
+
+import Categories from './Categories';
+import ProductDisplay from '../components/ProductDisplay';
+import Search from '../components/Search';
+
+import { ShopContext } from '../context/ShopContext';
+import Breadcrums from '../components/Breadcrums';
+
+const CategoryShop = () => {
+
+    // Get Products and Search from Context
+    const { products, search } = useContext(ShopContext);
+
+    // Category State
+    const [category, setCategory] = useState('all');
+
+    // Pagination State
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 8;
+
+    // Filter Products by Category and Search
+    const filteredProducts = products.filter((product) => {
+
+        const matchesCategory =
+            category === 'all' || product.category === category;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search.toLowerCase());
+
+        return matchesCategory && matchesSearch;
+    });
+
+    // Calculate Total Pages
+    const totalPages = Math.ceil(
+        filteredProducts.length / itemsPerPage
+    );
+
+    // Get Paginated Products
+    const getPaginatedProducts = () => {
+
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+
+        return filteredProducts.slice(startIndex, endIndex);
+    };
+
+    // Reset Page When Category or Search Changes
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [category, search]);
+
+    // Previous Page
+    const handlePrevious = () => {
+        setCurrentPage((prev) => Math.max(prev - 1, 1));
+    };
+
+    // Next Page
+    const handleNext = () => {
+        setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+    };
+
+    return (
+        <section className='max-padd-container pt-16' id='shop'>
+            <Breadcrums className='bg-gray-400 mb-16 w-full'
+                paths={[
+                    { name: "CategoryShop", link: "/categoryshop" }
+                ]}
+                title={CategoryShop.title}
+            />
+            {/* Heading and Search */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-primary p-4 pt-2 pl-6 lg:pl-12 mb-2">
+
+                {/* Browse Categories */}
+                <h1 className="text-2xl font-bold text-black sm:text-3xl">
+                    Browse Categories
+                </h1>
+
+                {/* Search */}
+                <div className="w-full sm:w-auto">
+                    <Search />
+                </div>
+
+            </div>
+
+            {/* Categories */}
+            <Categories
+                category={category}
+                setCategory={setCategory}
+            />
+
+            {/* Products */}
+            <ProductDisplay
+                products={getPaginatedProducts()}
+                category={category}
+            />
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+
+                <div className="flexCenter flex-wrap gap-4 mt-10 mb-10">
+
+                    {/* Previous Button */}
+                    <button
+                        disabled={currentPage === 1}
+                        onClick={handlePrevious}
+                        className={`btn-secondary !py-1 !px-3 ${currentPage === 1
+                            ? 'opacity-50 cursor-not-allowed'
+                            : ''
+                            }`}
+                    >
+                        Previous
+                    </button>
+
+                    {/* Page Numbers */}
+                    {Array.from(
+                        { length: totalPages },
+                        (_, index) => (
+
+                            <button
+                                key={index + 1}
+                                onClick={() => setCurrentPage(index + 1)}
+                                className={`btn-light !py-1 !px-3 ${currentPage === index + 1
+                                    ? '!bg-tertiary text-white'
+                                    : ''
+                                    }`}
+                            >
+                                {index + 1}
+                            </button>
+
+                        )
+                    )}
+
+                    {/* Next Button */}
+                    <button
+                        disabled={currentPage === totalPages}
+                        onClick={handleNext}
+                        className={`btn-secondary !py-1 !px-3 ${currentPage === totalPages
+                            ? 'opacity-50 cursor-not-allowed'
+                            : ''
+                            }`}
+                    >
+                        Next
+                    </button>
+
+                </div>
+            )}
+
+        </section>
+    );
+};
+
+export default CategoryShop;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+npm create vite@latest ./ -- --template react //same folder in install vite and tailwind
+npm i react-router-dom,npm i swiper,npm i react-icons 
+
+
+import React, { useContext, useEffect, useState } from "react";
+import Title from "./Title";
+// import {products} from '../assets/data'
+import Item from './Item'
+import { ShopContext } from "../context/ShopContext";
+const PopularProducts = () => {
+  const [popularProducts, setPopularProducts] = useState([]);
+  const { products } = useContext(ShopContext)//product assets
+
+  useEffect(() => {
+    const data = products.filter(item => item.popular)
+    setPopularProducts(data.slice(0, 5))
+  }, [products])
+  return (
+    <section className="max-padd-container mt-16">
+      <Title
+        title1={"Popular"}
+        title2={"Products"}
+        titleStyles={"pb-8"}
+        paraStyles={"!block"}
+      />
+      {/* Container */}
+      <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
+        {popularProducts.map(product => (
+          <div key={product._id}>
+            <Item product={product} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default PopularProducts;
+
+
+
+
+
+import React from 'react'
+import {categories} from '../assets/data'
+
+const Categories = ({category,setCategory}) => {
+
+  return (
+    <section className='max-padd-container pt-16' id='categories'>
+      <div className='flexBetween pb-20'>
+        <h4 className='text-4xl font-extrabold leading-none font-ace flex flex-col'>
+          <span className='medium-16'>select</span>
+          Categories
+        </h4>
+      </div>
+
+        <div className='flexStart gap-12 flex-wrap'>
+            {categories.map((item) => (
+
+              <div onClick={()=>setCategory((prev)=> (prev ===item.name ? "all" : item.name))} id={item.name} key={item.name} className='flexCenter flex-col'>
+                <div  className='p-8 rounded-2xl cursor-pointer bg-primary'>
+                  <img
+                    src={item.image}
+                    alt='category'
+                    height={155}
+                    width={155}
+                    className='object-cover h-32'
+                  />
+                </div>
+                <h4 className={`mt-6 medium-18 ${category ===item.name ? 'border-b-4 border-secondary':'border-b-4 border-white'}`}>{item.name}</h4>
+              </div>
+            ))}
+        </div>
+
+    </section>
+  )
+}
+
+export default Categories
+
+
+import React, { useContext } from 'react';
+import Item from '../components/Item';
+import { ShopContext } from '../context/ShopContext';
+
+const ProductDisplay = ({ category }) => {
+    const { products } = useContext(ShopContext);
+
+    const filteredProducts = products.filter((product) => {
+        return category === 'all' || product.category === category;
+    });
+
+    return (
+        <section className='max-padd-container pt-16' id='shop'>
+
+            {/* Heading */}
+            <div className='flexBetween pb-10'>
+                <h4 className='text-4xl font-extrabold leading-none font-ace flex flex-col'>
+                    <span className='medium-16'>See</span>
+                    Products
+                </h4>
+            </div>
+
+            {/* Product Grid */}
+            <div className='grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-10'>
+
+                {filteredProducts.length > 0 ? (
+                    filteredProducts.map((product) => (
+                        <div key={product._id}>
+                            <Item product={product} />
+                        </div>
+                    ))
+                ) : (
+                    <p className='col-span-full text-center text-gray-500 py-10'>
+                        No products found in this category.
+                    </p>
+                )}
+
+            </div>
+
+        </section>
+    );
+};
+
+export default ProductDisplay;
+
+import React, { useState, useEffect, useContext } from 'react';
+import Categories from './Categories';
+import ProductDisplay from '../components/ProductDisplay';
+import { ShopContext } from '../context/ShopContext';
+import Search from '../components/Search';
+
+const CategoryShop = () => {
+
+    const { products, search } = useContext(ShopContext);
+
+    // Category State
+    const [category, setCategory] = useState('all');
+
+    // Pagination State
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 8;
+
+    // Filter Products
+    const filteredProducts = products.filter((product) => {
+        return category === 'all' || product.category === category;
+        if (search) {
+            filtered = filtered.filter((product) =>
+                product.name.toLowerCase().includes(search.toLowerCase()));
+        }
+    });
+
+    // Total Pages
+    const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+
+    // Get Paginated Products
+    const getPaginatedProducts = () => {
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+
+        return filteredProducts.slice(startIndex, endIndex);
+    };
+
+    // Reset Page When Category Changes
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [category, search]);
+
+    // Pagination Handlers
+    const handlePrevious = () => {
+        setCurrentPage((prev) => Math.max(prev - 1, 1));
+    };
+
+    const handleNext = () => {
+        setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+    };
+
+    return (
+        <section className='max-padd-container pt-10' id='shop'>
+            {/* Heading */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-primary p-4 pt-2 pl-6 lg:pl-12 py-2 mb-2">
+
+                {/* Item 1: Browse Categories */}
+                <h1 className="text-2xl font-bold text-black sm:text-3xl">
+                    Browse Categories
+                </h1>
+
+                {/* Item 2: Search */}
+                <div className="w-full sm:w-auto">
+                    <Search />
+                </div>
+
+            </div>
+
+            {/* Categories */}
+            <Categories
+                category={category}
+                setCategory={setCategory}
+            />
+
+            {/* Products */}
+            <ProductDisplay
+                products={getPaginatedProducts()}
+                category={category}
+            />
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+                <div className="flexCenter flex-wrap gap-4 mt-10 mb-10">
+
+                    {/* Previous Button */}
+                    <button
+                        disabled={currentPage === 1}
+                        onClick={handlePrevious}
+                        className={`btn-secondary !py-1 !px-3 ${currentPage === 1
+                            ? 'opacity-50 cursor-not-allowed'
+                            : ''
+                            }`}
+                    >
+                        Previous
+                    </button>
+
+                    {/* Page Numbers */}
+                    {Array.from(
+                        { length: totalPages },
+                        (_, index) => (
+                            <button
+                                key={index + 1}
+                                onClick={() => setCurrentPage(index + 1)}
+                                className={`btn-light !py-1 !px-3 ${currentPage === index + 1
+                                    ? '!bg-tertiary text-white'
+                                    : ''
+                                    }`}
+                            >
+                                {index + 1}
+                            </button>
+                        )
+                    )}
+
+                    {/* Next Button */}
+                    <button
+                        disabled={currentPage === totalPages}
+                        onClick={handleNext}
+                        className={`btn-secondary !py-1 !px-3 ${currentPage === totalPages
+                            ? 'opacity-50 cursor-not-allowed'
+                            : ''
+                            }`}
+                    >
+                        Next
+                    </button>
+
+                </div>
+            )}
+
+        </section>
+    );
+};
+
+export default CategoryShop;
+
+import React from 'react';
+import Item from '../components/Item';
+
+const ProductDisplay = ({ products }) => {
+
+    return (
+        <section className='max-padd-container pt-10'>
+
+            {/* Product Heading */}
+            <div className='flexBetween pb-10'>
+
+                <h4 className='text-4xl font-extrabold leading-none font-ace flex flex-col'>
+                    <span className='medium-16'>See</span>
+                    Products
+                </h4>
+
+            </div>
+
+            {/* Product Grid */}
+            <div className='grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 gap-y-6'>
+
+                {products.length > 0 ? (
+
+                    products.map((product) => (
+
+                        <div key={product._id}>
+                            <Item product={product} />
+                        </div>
+
+                    ))
+
+                ) : (
+
+                    <p className='col-span-full py-10 text-center text-gray-500'>
+                        No products found for selected filter.
+                    </p>
+
+                )}
+
+            </div>
+
+        </section>
+    );
+};
+
+export default ProductDisplay;
+import React, { useContext, useState } from 'react'
+import { Link } from 'react-router-dom'
+import Navbar from "./Navbar"
+import { FaBars } from 'react-icons/fa'
+import { FaBarsStaggered } from 'react-icons/fa6'
+import { RiUserLine } from 'react-icons/ri'
+import { ShopContext } from '../context/ShopContext'
+const Header = () => {
+  const [menuOpened, setMenuOpened] = useState(false);
+
+  const { getCartCount } = useContext(ShopContext);
+
+  const toggleMenu = () => setMenuOpened((prev) => !prev)
+  return (
+    <header className='max-padd-container w-full mb-2'>
+      <div className='flexBetween py-3'>
+        <Link to={"/"} className='flex flex-1 bold-24 xl:bold-28 '>
+          GMK-Eshop
+        </Link>
+        {/* Navbar */}
+        <div className="flex-1 ">
+          <Navbar
+            containerStyles={`${menuOpened
+                ? 'flex items-start flex-col gap-y-8 fixed top-16 right-6 p-5 bg-white rounded-xl shadow-md w-52 ring-1 ring-slate-900/5 z-50'
+                : 'hidden xl:flex gap-x-5 xl:gap-x-7 medium-15 bg-primary ring-1 ring-slate-900/5 rounded-full p-1'
+              }`}
+            onClick={() => setMenuOpened(false)}
+          />
+
+        </div>
+        {/* Buttons */}
+        <div className='flex-1 flex items-center justify-end gap-x-2 xs:gap-x-8'>
+          {/* Menu toggle */}
+          <>
+            {menuOpened ?
+              (<FaBarsStaggered onClick={toggleMenu} className='xl:hidden cursor-pointer text-xl' />) :
+              (<FaBars onClick={toggleMenu} className='xl:hidden cursor-pointer text-xl' />)}
+          </>
+          {/* Cart */}
+          <Link to={'/cart'} className='flex relative'>
+            <div className="ring-1 ring-slate-900 rounded-full px-3 bold-18 cursor-pointer hover:bg-black hover:text-white">
+              Cart
+              <span className='bg-red-600 text-white text-[12px] font-semibold absolute -top-3.5 -right-2 flexCenter w-4 h-4 rounded-full shadow-md'>{getCartCount()}</span>
+            </div>
+          </Link>
+          {/* User Profile */}
+          <div className='group relative'>
+            <button className='btn-dark flexCenter gap-x-2'>Login <RiUserLine className='text -xl' /></button>
+          </div>
+        </div>
+      </div>
+
+    </header>
+  )
+}
+
+export default Header

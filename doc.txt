@@ -1,0 +1,107 @@
+npm i react-slick
+npm i slick-carousel
+npm install swiper
+npm i react-icons
+npm i react-router
+npm i react-toastify
+npm i react-stripe-checkout
+npm i sass
+export const offerImgproduct = [
+  {
+    image: banner1,
+  },
+  {
+    image: banner2,
+  },
+  {
+    image: banner3,
+  },
+  {
+    image: banner4,
+  },
+];
+export const flaseproduct = [
+  {
+    id: 1,
+    name: "ACM Sebionex Hydra",
+    price: 50,
+    dprice: 30,
+    qty: 150,
+    sold: 50,
+    cover: "../images/offer/products/p-24-sm.webp",
+    desc: "The term cleanser refers to a product that cleans or removes dirt or other substances. A cleanser could be a detergent, and there are many types of cleansers that are produced with a specific objective or focus.",
+  },
+  {
+    id: 2,
+    name: "Acne Free Blackhead Removing Scrub",
+    price: 50,
+    dprice: 30,
+    qty: 100,
+    sold: 65,
+    category: "beauty care",
+    cover: "../images/offer/products/p-27-sm.webp",
+    desc: "The term cleanser refers to a product that cleans or removes dirt or other substances. A cleanser could be a detergent, and there are many types of cleansers that are produced with a specific objective or focus.",
+  },
+  {
+    id: 3,
+    name: "Adori Energizer",
+    price: 50,
+    dprice: 30,
+    qty: 90,
+    sold: 60,
+    category: "beauty care",
+    cover: "../images/offer/products/p-29-sm.webp",
+    desc: "The term cleanser refers to a product that cleans or removes dirt or other substances. A cleanser could be a detergent, and there are many types of cleansers that are produced with a specific objective or focus.",
+  },
+];
+
+export const categories = [
+  {
+    id: 1,
+    name: "Woman",
+    description: "5 Brands, 20+ Products",
+    image: woman,
+  },
+  {
+    id: 2,
+    name: "Man",
+    description: "4 Brands, 20+ Products",
+    image: man,
+  },
+  {
+    id: 3,
+    name: "Watch",
+    description: "3 Brands, 20+ Products",
+    image: watch,
+  },
+  {
+    id: 4,
+    name: "Kids",
+    description: "5 Brands, 20+ Products",
+    image: kids,
+  },
+  {
+    id: 5,
+    name: "Sports",
+    description: "3 Brands, 20+ Products",
+    image: sports,
+  },
+  {
+    id: 6,
+    name: "Sunglass",
+    description: "5 Brands, 20+ Products",
+    image: sunglass,
+  },
+  {
+    id: 7,
+    name: "Bags",
+    description: "4 Brands, 20+ Products",
+    image: bags,
+  },
+  {
+    id: 8,
+    name: "Sneakers",
+    description: "6 Brands, 20+ Products",
+    image: sneakers,
+  },
+];
